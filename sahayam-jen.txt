@@ -1,0 +1,1126 @@
+# COMPLETE JENKINS PRACTICAL GUIDE (UBUNTU)
+
+Freestyle Jobs, Pipeline Jobs, GitHub Integration, Cron Triggers, RBAC, Java Build Example
+
+This guide shows step-by-step instructions to use Jenkins with a simple Java project (javac + java) on Ubuntu.
+
+Tools used:
+
+* Jenkins
+* Git
+* GitHub
+* OpenJDK
+* Ubuntu
+
+---
+
+## SECTION 1 — INSTALL JENKINS ON UBUNTU
+
+1. Update system
+
+sudo apt update
+sudo apt upgrade -y
+
+2. Install Java (required for Jenkins)
+
+sudo apt install openjdk-17-jdk -y
+
+Check installation
+
+java -version
+javac -version
+
+3. Install Git
+
+sudo apt install git -y
+git --version
+
+4. Install Jenkins
+
+wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
+
+sudo sh -c 'echo deb https://pkg.jenkins.io/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+
+sudo apt update
+
+sudo apt install jenkins -y
+
+5. Start Jenkins
+
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+6. Check status
+
+sudo systemctl status jenkins
+
+7. Get Jenkins admin password
+
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+8. Open Jenkins in browser
+
+http://localhost:8080
+
+Paste password and install suggested plugins.
+
+---
+
+## SECTION 2 — CONFIGURE GIT IN JENKINS
+
+Go to:
+
+Manage Jenkins → Global Tool Configuration
+
+Find Git section.
+
+Set path:
+
+/usr/bin/git
+
+Save.
+
+---
+
+## SECTION 3 — CREATE SAMPLE JAVA PROJECT
+
+Create project folder
+
+mkdir java-jenkins-demo
+cd java-jenkins-demo
+
+Create Java file
+
+nano Hello.java
+
+Paste:
+
+public class Hello {
+public static void main(String[] args) {
+System.out.println("Hello from Jenkins!");
+}
+}
+
+Test locally
+
+javac Hello.java
+java Hello
+
+Output:
+
+Hello from Jenkins!
+
+---
+
+## SECTION 4 — PUSH PROJECT TO GITHUB
+
+Initialize repository
+
+git init
+
+Add files
+
+git add .
+
+Commit
+
+git commit -m "initial commit"
+
+Create repository on GitHub.
+
+Example repository URL:
+
+https://github.com/username/java-jenkins-demo.git
+
+Add remote
+
+git remote add origin https://github.com/username/java-jenkins-demo.git
+
+Push code
+
+git branch -M main
+git push -u origin main
+
+Repository now contains:
+
+java-jenkins-demo
+│
+└── Hello.java
+
+---
+
+## SECTION 5 — CREATE FREESTYLE JOB
+
+1. Open Jenkins Dashboard
+
+2. Click New Item
+
+3. Job name:
+
+java-freestyle-demo
+
+4. Select:
+
+Freestyle Project
+
+Click OK.
+
+---
+
+## SECTION 6 — CONNECT GITHUB REPO TO FREESTYLE JOB
+
+Scroll to:
+
+Source Code Management
+
+Select:
+
+Git
+
+Repository URL:
+
+https://github.com/username/java-jenkins-demo.git
+
+Branch:
+
+*/main
+
+---
+
+## SECTION 7 — ADD BUILD STEP
+
+Scroll to Build.
+
+Click:
+
+Add Build Step → Execute shell
+
+Add commands:
+
+echo "Building Java Program"
+
+ls
+
+javac Hello.java
+
+java Hello
+
+---
+
+## SECTION 8 — RUN FREESTYLE JOB
+
+Click:
+
+Build Now
+
+Jenkins performs:
+
+1. Create workspace
+
+/var/lib/jenkins/workspace/java-freestyle-demo
+
+2. Clone repository
+
+git clone repo-url
+
+3. Run build commands
+
+javac Hello.java
+java Hello
+
+Console output example:
+
+Cloning repository
+Compiling Java
+Running program
+Hello from Jenkins!
+
+---
+
+## SECTION 9 — CREATE PIPELINE JOB
+
+1. Dashboard → New Item
+
+2. Name:
+
+java-pipeline-demo
+
+3. Select:
+
+Pipeline
+
+Click OK.
+
+---
+
+## SECTION 10 — PIPELINE SCRIPT
+
+Scroll to Pipeline section.
+
+Definition:
+
+Pipeline script
+
+Paste:
+
+pipeline {
+agent any
+
+```
+stages {
+
+    stage('Clone Repository') {
+        steps {
+            git 'https://github.com/username/java-jenkins-demo.git'
+        }
+    }
+
+    stage('Compile Java') {
+        steps {
+            sh 'javac Hello.java'
+        }
+    }
+
+    stage('Run Program') {
+        steps {
+            sh 'java Hello'
+        }
+    }
+
+}
+```
+
+}
+
+Save.
+
+---
+
+## SECTION 11 — RUN PIPELINE
+
+Click Build Now.
+
+Execution stages:
+
+Stage 1 → Clone repository
+Stage 2 → Compile Java
+Stage 3 → Run Java
+
+Output:
+
+Hello from Jenkins!
+
+---
+
+## SECTION 12 — PIPELINE USING JENKINSFILE
+
+Create file in repository
+
+nano Jenkinsfile
+
+Paste:
+
+pipeline {
+agent any
+
+```
+stages {
+
+    stage('Build') {
+        steps {
+            sh 'javac Hello.java'
+        }
+    }
+
+    stage('Run') {
+        steps {
+            sh 'java Hello'
+        }
+    }
+
+}
+```
+
+}
+
+Push file
+
+git add Jenkinsfile
+git commit -m "add pipeline"
+git push
+
+---
+
+## SECTION 13 — PIPELINE FROM SCM
+
+Create Pipeline Job.
+
+Pipeline section:
+
+Definition:
+
+Pipeline script from SCM
+
+SCM:
+
+Git
+
+Repository URL:
+
+https://github.com/username/java-jenkins-demo.git
+
+Branch:
+
+*/main
+
+Script Path:
+
+Jenkinsfile
+
+Save.
+
+Now Jenkins will:
+
+1. Clone repo
+2. Read Jenkinsfile
+3. Execute pipeline.
+
+---
+
+## SECTION 14 — CRON TRIGGERS
+
+Cron format:
+
+MINUTE HOUR DAY MONTH WEEKDAY
+
+Examples:
+
+---
+
+Run every minute
+
+*/5 * * * *
+Run every 5 minutes
+
+0 * * * *
+Run every hour
+
+0 2 * * *
+Run daily at 2 AM
+
+0 9 * * 1-5
+Run weekdays at 9 AM
+
+Example in Pipeline:
+
+triggers {
+cron('H/5 * * * *')
+}
+
+---
+
+## SECTION 15 — POLL SCM
+
+Poll repository for changes.
+
+Schedule example:
+
+H/5 * * * *
+
+Meaning:
+
+Check repo every 5 minutes.
+
+---
+
+## SECTION 16 — RBAC IN JENKINS
+
+Install plugin:
+
+Role-based Authorization Strategy
+
+Steps:
+
+Manage Jenkins → Plugins → Available Plugins
+
+Search plugin.
+
+Install.
+
+---
+
+## SECTION 17 — ENABLE RBAC
+
+Manage Jenkins → Configure Global Security
+
+Authorization:
+
+Select:
+
+Role-Based Strategy
+
+Save.
+
+---
+
+## SECTION 18 — CREATE ROLES
+
+Manage Jenkins → Manage and Assign Roles
+
+Select:
+
+Manage Roles
+
+Create roles:
+
+admin
+developer
+viewer
+
+Permissions example:
+
+Admin
+
+Overall → Administer
+
+Developer
+
+Overall → Read
+Job → Read
+Job → Build
+
+Viewer
+
+Overall → Read
+Job → Read
+
+---
+
+## SECTION 19 — ASSIGN USERS
+
+Manage Jenkins → Manage and Assign Roles
+
+Select:
+
+Assign Roles
+
+Example:
+
+admin → admin role
+dev1 → developer role
+user1 → viewer role
+
+---
+
+## SECTION 20 — ITEM ROLES
+
+Used to restrict access to specific jobs.
+
+Example jobs:
+
+frontend-build
+backend-build
+
+Role pattern:
+
+frontend-.*
+
+User assigned to frontend role can only access frontend jobs.
+
+---
+
+## SECTION 21 — WORKSPACE
+
+Every Jenkins job runs inside a workspace.
+
+Example:
+
+/var/lib/jenkins/workspace/job-name
+
+Contains:
+
+Source code
+Compiled files
+Logs
+
+Example:
+
+Hello.java
+Hello.class
+
+---
+
+## SECTION 22 — COMPLETE CI FLOW
+
+Developer writes Java code
+Push to GitHub
+Jenkins job triggered
+Repository cloned
+javac Hello.java executed
+java Hello executed
+Build result displayed
+
+---
+
+## END OF GUIDE
+
+JENKINS TRIGGERS – COMPLETE EXPLANATION AND CONFIGURATION GUIDE
+
+---
+
+1. WHAT IS A TRIGGER IN JENKINS
+
+---
+
+A trigger in Jenkins is a mechanism that automatically starts a job when a specific event occurs or when a scheduled time is reached.
+
+Without triggers:
+User manually clicks "Build Now" to run a job.
+
+With triggers:
+Jenkins automatically starts the job based on events like code changes, schedules, or other builds finishing.
+
+Example workflow:
+
+Developer pushes code
+↓
+GitHub repository updates
+↓
+Jenkins trigger activates
+↓
+Build starts automatically
+
+Triggers work in both Freestyle jobs and Pipeline jobs.
+
+---
+
+2. BUILD NOW (MANUAL TRIGGER)
+
+---
+
+Purpose:
+Manual execution of a job.
+
+Used for:
+
+* testing builds
+* debugging pipelines
+* one-time execution
+
+Steps to run:
+
+Open Jenkins job
+Click:
+Build Now
+
+Jenkins immediately starts the build.
+
+---
+
+3. BUILD PERIODICALLY (CRON SCHEDULER)
+
+---
+
+Purpose:
+Run a Jenkins job automatically at specific times.
+
+Common uses:
+
+* nightly builds
+* database backups
+* scheduled testing
+* maintenance tasks
+
+Configuration Steps:
+
+Open Jenkins job
+Click Configure
+
+Scroll to Build Triggers
+
+Enable:
+Build periodically
+
+Add a cron expression.
+
+Cron format:
+
+MINUTE HOUR DAY_OF_MONTH MONTH DAY_OF_WEEK
+
+Example schedules:
+
+Run every minute
+
+---
+
+Run every 5 minutes
+*/5 * * * *
+
+Run every hour
+0 * * * *
+
+Run every day at 2 AM
+0 2 * * *
+
+Run every Sunday
+0 0 * * 0
+
+Run weekdays at 9 AM
+0 9 * * 1-5
+
+Pipeline example:
+
+pipeline {
+agent any
+
+```
+triggers {
+    cron('0 2 * * *')
+}
+
+stages {
+    stage('Build') {
+        steps {
+            echo 'Scheduled build running'
+        }
+    }
+}
+```
+
+}
+
+---
+
+4. POLL SCM (CHECK REPOSITORY FOR CHANGES)
+
+---
+
+Purpose:
+Jenkins periodically checks the Git repository and starts a build if it detects new commits.
+
+Used for:
+Continuous Integration.
+
+Workflow:
+
+Jenkins checks repository
+↓
+If new commit detected
+↓
+Start build automatically
+
+Configuration Steps:
+
+Open Jenkins job
+Click Configure
+
+Enable:
+Poll SCM
+
+Add schedule example:
+
+H/5 * * * *
+
+Meaning:
+Check repository every 5 minutes.
+
+Explanation of H:
+
+H means "hash" and Jenkins spreads jobs across different minutes so all jobs don't run at exactly the same time.
+
+Pipeline example:
+
+pipeline {
+agent any
+
+```
+triggers {
+    pollSCM('H/5 * * * *')
+}
+
+stages {
+    stage('Build') {
+        steps {
+            echo 'Checking repository changes'
+        }
+    }
+}
+```
+
+}
+
+---
+
+5. GITHUB WEBHOOK TRIGGER
+
+---
+
+Purpose:
+Trigger Jenkins immediately when code is pushed to GitHub.
+
+This is the most common trigger used in Continuous Integration systems.
+
+Workflow:
+
+Developer pushes code
+↓
+GitHub sends webhook request
+↓
+Jenkins receives request
+↓
+Build starts automatically
+
+---
+
+6. CONFIGURE GITHUB WEBHOOK IN JENKINS
+
+---
+
+Step 1: Open Jenkins job
+
+Click Configure.
+
+Step 2: Enable GitHub trigger
+
+Scroll to Build Triggers.
+
+Enable:
+
+GitHub hook trigger for GITScm polling
+
+Save the job.
+
+This tells Jenkins to start builds when GitHub sends webhook events.
+
+---
+
+7. FIND JENKINS WEBHOOK URL
+
+---
+
+Jenkins webhook endpoint:
+
+http://your-jenkins-server/github-webhook/
+
+Examples:
+
+Local Jenkins:
+http://localhost:8080/github-webhook/
+
+Server Jenkins:
+http://192.168.1.10:8080/github-webhook/
+
+This URL is where GitHub will send push events.
+
+---
+
+8. CONFIGURE WEBHOOK IN GITHUB
+
+---
+
+Open your GitHub repository.
+
+Click:
+Settings
+
+Then click:
+Webhooks
+
+Click:
+Add webhook
+
+---
+
+9. FILL WEBHOOK FORM
+
+---
+
+Payload URL
+
+http://your-jenkins-server/github-webhook/
+
+Example:
+http://192.168.1.10:8080/github-webhook/
+
+Content Type
+
+application/json
+
+This means GitHub sends event data as JSON.
+
+Example JSON payload sent by GitHub:
+
+{
+"ref": "refs/heads/main",
+"repository": {
+"name": "java-jenkins-demo"
+}
+}
+
+Secret
+
+Optional. Leave empty unless security verification is needed.
+
+Events
+
+Select:
+Just the push event
+
+Meaning:
+Whenever code is pushed → trigger Jenkins build.
+
+Click:
+Add webhook
+
+---
+
+10. TEST THE WEBHOOK
+
+---
+
+Push new code to GitHub.
+
+Example:
+
+git add .
+git commit -m "test build"
+git push
+
+Workflow:
+
+Push code
+↓
+GitHub webhook sends HTTP request
+↓
+Jenkins receives webhook
+↓
+Jenkins job starts automatically
+
+You will see a new build in Jenkins.
+
+---
+
+11. VERIFY WEBHOOK IS WORKING
+
+---
+
+In GitHub repository:
+
+Settings → Webhooks
+
+Click your webhook.
+
+Check:
+Recent Deliveries
+
+Example result:
+
+POST http://jenkins-server/github-webhook/
+Response: 200 OK
+
+200 means Jenkins successfully received the webhook.
+
+---
+
+12. TRIGGER BUILDS REMOTELY
+
+---
+
+Purpose:
+Allow external systems or scripts to trigger Jenkins jobs using HTTP requests.
+
+Used for:
+
+* automation scripts
+* CI/CD orchestration
+* integration with other systems
+
+Configuration:
+
+Open Jenkins job → Configure
+
+Enable:
+Trigger builds remotely
+
+Add token example:
+
+build123
+
+Trigger URL:
+
+http://jenkins-server/job/jobname/build?token=build123
+
+Example curl command:
+
+curl http://jenkins-server/job/jobname/build?token=build123
+
+---
+
+13. BUILD AFTER OTHER PROJECTS
+
+---
+
+Purpose:
+Run a job after another job finishes.
+
+Used for multi-step pipelines.
+
+Example workflow:
+
+Job A → Compile
+Job B → Test
+Job C → Deploy
+
+Configuration:
+
+Open job → Configure
+
+Enable:
+
+Build after other projects are built
+
+Enter project name.
+
+Example:
+
+build-project
+
+Now whenever build-project finishes, this job runs.
+
+---
+
+14. PIPELINE TRIGGERS
+
+---
+
+Triggers can also be defined inside pipeline code.
+
+Example:
+
+pipeline {
+agent any
+
+```
+triggers {
+    cron('H/10 * * * *')
+}
+
+stages {
+    stage('Build') {
+        steps {
+            echo 'Triggered by scheduler'
+        }
+    }
+}
+```
+
+}
+
+Other pipeline triggers include:
+
+cron()
+pollSCM()
+githubPush()
+upstream()
+
+---
+
+15. TIMER TRIGGER
+
+---
+
+Timer trigger is basically cron scheduling inside pipelines.
+
+Example:
+
+triggers {
+cron('H 3 * * *')
+}
+
+Meaning:
+Run build daily at 3 AM.
+
+---
+
+16. UPSTREAM TRIGGER
+
+---
+
+Purpose:
+Trigger a job when another job finishes successfully.
+
+Pipeline example:
+
+pipeline {
+agent any
+
+```
+triggers {
+    upstream(upstreamProjects: 'build-job', threshold: 'SUCCESS')
+}
+
+stages {
+    stage('Test') {
+        steps {
+            echo 'Running tests'
+        }
+    }
+}
+```
+
+}
+
+Meaning:
+Run this job after build-job finishes successfully.
+
+---
+
+17. SUMMARY OF JENKINS TRIGGERS
+
+---
+
+Build Now
+Manual execution of job.
+
+Build periodically
+Scheduled builds using cron syntax.
+
+Poll SCM
+Check repository periodically for changes.
+
+GitHub webhook
+Trigger build immediately when code is pushed.
+
+Trigger builds remotely
+External systems trigger Jenkins using API.
+
+Build after other jobs
+Run job when another job finishes.
+
+Pipeline cron trigger
+Scheduled pipeline execution.
+
+Upstream trigger
+Trigger job after another job succeeds.
+
+---
+
+18. TYPICAL CI/CD FLOW WITH TRIGGERS
+
+---
+
+Developer writes code
+↓
+Push to GitHub
+↓
+GitHub webhook triggers Jenkins
+↓
+Jenkins pipeline runs
+↓
+Build → Test → Deploy
+↓
+Application updated
+
+END OF GUIDE
+
+
