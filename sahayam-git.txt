@@ -1,0 +1,784 @@
+========================
+GIT SETUP / CONFIG
+========================
+
+git config --global user.name "Your Name"
+Example: git config --global user.name "Abhijith M"
+Purpose: Set global Git username.
+
+git config --global user.email "email@example.com"
+Example: git config --global user.email "abhijith@email.com"
+Purpose: Set email used in commits.
+
+git config --list
+Example: git config --list
+Purpose: Show all Git configuration values.
+
+git config --global credential.helper store
+Example: git config --global credential.helper store
+Purpose: Save authentication credentials locally.
+
+git config user.name "Name"
+Example: git config user.name "Abhijith M"
+Purpose: Set username only for current repository.
+
+
+========================
+REPOSITORY CREATION
+========================
+
+git init
+Example: git init
+Purpose: Initialize a new Git repository.
+
+git clone <repo-url>
+Example: git clone https://github.com/user/project.git
+Purpose: Download an existing repository.
+
+
+========================
+FILE STATUS / CHECKING
+========================
+
+git status
+Example: git status
+Purpose: Show current state of working directory and staging area.
+
+git diff
+Example: git diff file.txt
+Purpose: Show changes not staged yet.
+
+git diff --staged
+Example: git diff --staged
+Purpose: Show changes staged for commit.
+
+git log
+Example: git log
+Purpose: Show commit history.
+
+git log --oneline
+Example: git log --oneline
+Purpose: Compact commit history.
+
+
+========================
+ADDING FILES (STAGING)
+========================
+
+git add <file>
+Example: git add file.txt
+Purpose: Add specific file to staging area.
+
+git add .
+Example: git add .
+Purpose: Stage all new and modified files.
+
+git add -A
+Example: git add -A
+Purpose: Stage all changes including deletions.
+
+git add -u
+Example: git add -u
+Purpose: Stage only modified and deleted files.
+
+
+========================
+COMMIT COMMANDS
+========================
+
+git commit -m "message"
+Example: git commit -m "Initial commit"
+Purpose: Save staged changes to repository.
+
+git commit -am "message"
+Example: git commit -am "Updated file"
+Purpose: Add tracked changes and commit.
+
+git commit --amend
+Example: git commit --amend
+Purpose: Modify last commit.
+
+
+========================
+BRANCH COMMANDS
+========================
+
+git branch
+Example: git branch
+Purpose: List local branches.
+
+git branch <branch-name>
+Example: git branch feature-login
+Purpose: Create new branch.
+
+git branch -M <name>
+Example: git branch -M main
+Purpose: Rename current branch.
+
+git branch -d <branch>
+Example: git branch -d feature-login
+Purpose: Delete branch safely.
+
+git branch -D <branch>
+Example: git branch -D feature-login
+Purpose: Force delete branch.
+
+git branch -a
+Example: git branch -a
+Purpose: Show all branches including remote.
+
+git branch --show-current
+Example: git branch --show-current
+Purpose: Show current branch name.
+
+
+========================
+SWITCHING BRANCHES
+========================
+
+git switch <branch>
+Example: git switch main
+Purpose: Switch to branch.
+
+git switch -c <branch>
+Example: git switch -c feature
+Purpose: Create and switch to new branch.
+
+git checkout <branch>
+Example: git checkout main
+Purpose: Older method to switch branches.
+
+git checkout -b <branch>
+Example: git checkout -b feature
+Purpose: Create and switch branch (older command).
+
+
+========================
+MERGE COMMANDS
+========================
+
+git merge <branch>
+Example: git merge feature
+Purpose: Merge branch into current branch.
+
+git merge --squash <branch>
+Example: git merge --squash feature
+Purpose: Combine all commits into single commit.
+
+git merge --no-ff <branch>
+Example: git merge --no-ff feature
+Purpose: Force merge commit even if fast-forward possible.
+
+
+========================
+RESET COMMANDS
+========================
+
+git reset <file>
+Example: git reset file.txt
+Purpose: Remove file from staging area.
+
+git reset --soft HEAD~1
+Example: git reset --soft HEAD~1
+Purpose: Undo commit but keep changes staged.
+
+git reset --mixed HEAD~1
+Example: git reset --mixed HEAD~1
+Purpose: Undo commit and unstage changes.
+
+git reset --hard HEAD~1
+Example: git reset --hard HEAD~1
+Purpose: Completely remove commit and file changes.
+
+git reset --hard <commit-id>
+Example: git reset --hard 3a2f9c0
+Purpose: Reset repository to specific commit.
+
+
+========================
+REVERT COMMANDS
+========================
+
+git revert <commit-id>
+Example: git revert HEAD
+Purpose: Create new commit reversing a previous commit.
+
+git revert --no-commit <commit-id>
+Example: git revert --no-commit HEAD
+Purpose: Reverse commit changes without auto commit.
+
+git revert -m 1 <merge-commit>
+Example: git revert -m 1 abcd123
+Purpose: Revert a merge commit.
+
+
+========================
+RESTORE COMMANDS
+========================
+
+git restore <file>
+Example: git restore file.txt
+Purpose: Discard changes in working directory.
+
+git restore .
+Example: git restore .
+Purpose: Restore all files to last commit.
+
+git restore --staged <file>
+Example: git restore --staged file.txt
+Purpose: Remove file from staging area.
+
+git restore --source=<commit> <file>
+Example: git restore --source=HEAD~2 file.txt
+Purpose: Restore file from specific commit.
+
+git restore --staged --worktree <file>
+Example: git restore --staged --worktree file.txt
+Purpose: Restore both staging and working directory.
+
+
+========================
+REMOTE REPOSITORY
+========================
+
+git remote
+Example: git remote
+Purpose: Show remote repository names.
+
+git remote -v
+Example: git remote -v
+Purpose: Show remote repository URLs.
+
+git remote add <name> <url>
+Example: git remote add origin https://github.com/user/repo.git
+Purpose: Connect local repo to remote repo.
+
+git remote remove <name>
+Example: git remote remove origin
+Purpose: Remove remote repository.
+
+
+========================
+PUSH / PULL / FETCH
+========================
+
+git push
+Example: git push
+Purpose: Upload commits to remote repository.
+
+git push origin <branch>
+Example: git push origin main
+Purpose: Push specific branch to remote.
+
+git push -u origin <branch>
+Example: git push -u origin main
+Purpose: Push branch and set upstream tracking.
+
+git pull
+Example: git pull origin main
+Purpose: Fetch and merge remote changes.
+
+git fetch
+Example: git fetch origin
+Purpose: Download remote changes without merging.
+
+
+========================
+HEAD REFERENCES
+========================
+
+HEAD
+Example: git revert HEAD
+Purpose: Reference latest commit.
+
+HEAD~1
+Example: git reset HEAD~1
+Purpose: Reference previous commit.
+
+HEAD~2
+Example: git restore --source=HEAD~2 file.txt
+Purpose: Reference two commits back.
+
+
+========================
+BASIC DAILY WORKFLOW
+========================
+
+git init
+git add .
+git commit -m "message"
+git branch feature
+git switch feature
+git add .
+git commit -m "feature work"
+git switch main
+git merge feature
+git push
+
+========================
+GIT MERGE TOOLS
+========================
+
+git mergetool
+Example: git mergetool
+Purpose: Launch configured merge tool to resolve merge conflicts.
+
+git mergetool --tool=<tool>
+Example: git mergetool --tool=vimdiff
+Purpose: Resolve merge conflicts using a specific tool.
+
+git mergetool --no-prompt
+Example: git mergetool --no-prompt
+Purpose: Automatically open merge tool for all conflicted files without confirmation.
+
+git merge --abort
+Example: git merge --abort
+Purpose: Cancel an in-progress merge and restore the repository to its previous state.
+
+
+========================
+GIT FETCH VARIATIONS
+========================
+
+git fetch
+Example: git fetch
+Purpose: Download updates from remote repositories without merging.
+
+git fetch --all
+Example: git fetch --all
+Purpose: Fetch updates from all remotes.
+
+git fetch --prune
+Example: git fetch --prune
+Purpose: Remove local references to deleted remote branches.
+
+git fetch origin <branch>
+Example: git fetch origin main
+Purpose: Fetch a specific branch from a remote repository.
+
+
+========================
+GIT PULL VARIATIONS
+========================
+
+git pull --rebase
+Example: git pull --rebase origin main
+Purpose: Fetch remote changes and rebase instead of merging.
+
+git pull --no-rebase
+Example: git pull --no-rebase
+Purpose: Force pull to use merge instead of rebase.
+
+git pull --ff-only
+Example: git pull --ff-only
+Purpose: Only allow pull if fast-forward merge is possible.
+
+
+========================
+GIT PUSH VARIATIONS
+========================
+
+git push --force
+Example: git push --force origin main
+Purpose: Force push changes rewriting remote history.
+
+git push --force-with-lease
+Example: git push --force-with-lease origin main
+Purpose: Safer force push that checks for remote changes first.
+
+git push --delete <remote> <branch>
+Example: git push --delete origin feature
+Purpose: Delete a branch from the remote repository.
+
+git push origin HEAD
+Example: git push origin HEAD
+Purpose: Push the current branch to the remote repository.
+
+
+========================
+GIT SHOW COMMANDS
+========================
+
+git show
+Example: git show
+Purpose: Display details of the latest commit.
+
+git show <commit-id>
+Example: git show a3b9c2d
+Purpose: Show detailed information about a specific commit.
+
+git show --stat
+Example: git show --stat
+Purpose: Show commit information along with file change statistics.
+
+git show <commit>:<file>
+Example: git show HEAD:file.txt
+Purpose: Display a file’s content from a specific commit.
+
+
+========================
+GIT DIFF VARIATIONS
+========================
+
+git diff HEAD
+Example: git diff HEAD
+Purpose: Show changes between working directory and last commit.
+
+git diff <commit1> <commit2>
+Example: git diff a1b2c3 d4e5f6
+Purpose: Compare differences between two commits.
+
+git diff <branch1> <branch2>
+Example: git diff main feature
+Purpose: Compare changes between branches.
+
+git diff --name-only
+Example: git diff --name-only
+Purpose: Show only names of changed files.
+
+git diff --cached
+Example: git diff --cached
+Purpose: Show differences between staged changes and last commit.
+
+
+========================
+GIT CLEAN
+========================
+
+git clean -n
+Example: git clean -n
+Purpose: Preview files that will be removed.
+
+git clean -f
+Example: git clean -f
+Purpose: Remove untracked files from working directory.
+
+git clean -fd
+Example: git clean -fd
+Purpose: Remove untracked files and directories.
+
+git clean -fx
+Example: git clean -fx
+Purpose: Remove untracked files including ignored files.
+
+
+========================
+GIT SUBMODULE
+========================
+
+git submodule add <repo>
+Example: git submodule add https://github.com/user/lib.git
+Purpose: Add another repository as a submodule.
+
+git submodule update --init
+Example: git submodule update --init
+Purpose: Initialize and fetch submodules.
+
+git submodule update --recursive
+Example: git submodule update --recursive
+Purpose: Update submodules including nested ones.
+
+git submodule status
+Example: git submodule status
+Purpose: Show current commit status of submodules.
+
+
+========================
+GIT WORKTREE
+========================
+
+git worktree add <path> <branch>
+Example: git worktree add ../feature feature
+Purpose: Create a separate working directory for a branch.
+
+git worktree list
+Example: git worktree list
+Purpose: Show all working directories linked to repository.
+
+git worktree remove <path>
+Example: git worktree remove ../feature
+Purpose: Remove a working tree.
+
+
+========================
+GIT DESCRIBE
+========================
+
+git describe
+Example: git describe
+Purpose: Show closest tag reachable from a commit.
+
+git describe --tags
+Example: git describe --tags
+Purpose: Show nearest tag even if lightweight.
+
+git describe --always
+Example: git describe --always
+Purpose: Always show commit identifier even without tags.
+
+
+========================
+GIT ARCHIVE
+========================
+
+git archive --format=zip HEAD > project.zip
+Example: git archive --format=zip HEAD > source.zip
+Purpose: Export repository snapshot as archive.
+
+git archive --format=tar HEAD > project.tar
+Example: git archive --format=tar HEAD > project.tar
+Purpose: Export project as tar archive.
+
+
+========================
+GIT SHORTLOG
+========================
+
+git shortlog
+Example: git shortlog
+Purpose: Summarize commits grouped by author.
+
+git shortlog -n
+Example: git shortlog -n
+Purpose: Sort contributors by number of commits.
+
+git shortlog -s
+Example: git shortlog -s
+Purpose: Show commit counts per author.
+
+
+========================
+GIT BLAME
+========================
+
+git blame <file>
+Example: git blame app.js
+Purpose: Show which commit and author last modified each line.
+
+git blame -L <start>,<end> <file>
+Example: git blame -L 10,20 app.js
+Purpose: Show blame for specific line range.
+
+
+========================
+GIT HELP
+========================
+
+git help
+Example: git help
+Purpose: Show Git help documentation.
+
+git help <command>
+Example: git help commit
+Purpose: Show manual page for a specific command.
+
+git <command> --help
+Example: git push --help
+Purpose: Display help information for command.
+
+
+========================
+GIT VERSION / INFO
+========================
+
+git version
+Example: git version
+Purpose: Show installed Git version.
+
+git help -a
+Example: git help -a
+Purpose: List all available Git commands.
+
+
+========================
+GIT ALIAS
+========================
+
+git config --global alias.st status
+Example: git config --global alias.st status
+Purpose: Create shortcut command for git status.
+
+git config --global alias.co checkout
+Example: git config --global alias.co checkout
+Purpose: Create shortcut alias for checkout command.
+
+git config --global alias.br branch
+Example: git config --global alias.br branch
+Purpose: Create shortcut alias for branch command.
+
+========================
+GIT STASH
+========================
+
+git stash
+Example: git stash
+Purpose: Temporarily save uncommitted changes and clean the working directory.
+
+git stash save "message"
+Example: git stash save "work in progress"
+Purpose: Save changes with a description.
+
+git stash list
+Example: git stash list
+Purpose: Show all saved stashes.
+
+git stash apply
+Example: git stash apply stash@{0}
+Purpose: Apply a stash but keep it in stash list.
+
+git stash pop
+Example: git stash pop
+Purpose: Apply stash and remove it from stash list.
+
+git stash drop
+Example: git stash drop stash@{0}
+Purpose: Delete a specific stash.
+
+git stash clear
+Example: git stash clear
+Purpose: Delete all stashes.
+
+
+========================
+GIT REBASE
+========================
+
+git rebase <branch>
+Example: git rebase main
+Purpose: Reapply current branch commits on top of another branch.
+
+git rebase -i <commit>
+Example: git rebase -i HEAD~3
+Purpose: Interactive rebase to edit, squash, or reorder commits.
+
+git rebase --continue
+Example: git rebase --continue
+Purpose: Continue rebase after resolving conflicts.
+
+git rebase --abort
+Example: git rebase --abort
+Purpose: Cancel the rebase and return to previous state.
+
+
+========================
+GIT CHERRY-PICK
+========================
+
+git cherry-pick <commit-id>
+Example: git cherry-pick a3b9c2d
+Purpose: Apply a specific commit from another branch.
+
+git cherry-pick <commit1> <commit2>
+Example: git cherry-pick a1b2c3 d4e5f6
+Purpose: Apply multiple commits.
+
+git cherry-pick --continue
+Example: git cherry-pick --continue
+Purpose: Continue cherry-pick after resolving conflicts.
+
+git cherry-pick --abort
+Example: git cherry-pick --abort
+Purpose: Cancel the cherry-pick operation.
+
+
+========================
+GIT TAG
+========================
+
+git tag
+Example: git tag
+Purpose: List all tags.
+
+git tag <tag-name>
+Example: git tag v1.0
+Purpose: Create a lightweight tag.
+
+git tag -a <tag-name> -m "message"
+Example: git tag -a v1.0 -m "first release"
+Purpose: Create annotated tag with metadata.
+
+git tag -d <tag-name>
+Example: git tag -d v1.0
+Purpose: Delete a local tag.
+
+git push origin <tag>
+Example: git push origin v1.0
+Purpose: Push a tag to remote.
+
+git push origin --tags
+Example: git push origin --tags
+Purpose: Push all tags to remote.
+
+
+========================
+GIT REFLOG
+========================
+
+git reflog
+Example: git reflog
+Purpose: Show history of HEAD changes (even deleted commits).
+
+git reflog show
+Example: git reflog show
+Purpose: Display reference log entries.
+
+git reset --hard <reflog-id>
+Example: git reset --hard HEAD@{3}
+Purpose: Recover repository to a previous state using reflog.
+
+
+========================
+GIT BISECT
+========================
+
+git bisect start
+Example: git bisect start
+Purpose: Begin binary search for a buggy commit.
+
+git bisect bad
+Example: git bisect bad
+Purpose: Mark current commit as bad.
+
+git bisect good <commit>
+Example: git bisect good a3b2c1
+Purpose: Mark a commit where the bug did not exist.
+
+git bisect reset
+Example: git bisect reset
+Purpose: End bisect session and return to original branch.
+
+
+========================
+COMMON ADVANCED WORKFLOW
+========================
+
+git stash
+git switch main
+git pull
+git switch feature
+git stash pop
+
+Purpose: Save work, update main branch, then restore changes.
+
+
+========================
+IMPORTANT COMMIT REFERENCES
+========================
+
+HEAD
+Example: git reset HEAD
+Purpose: Reference latest commit.
+
+HEAD~1
+Example: git reset HEAD~1
+Purpose: Reference previous commit.
+
+HEAD~2
+Example: git rebase HEAD~2
+Purpose: Reference two commits before HEAD.
+
+commit-id
+Example: git cherry-pick a3b9c2d
+Purpose: Reference specific commit.
+
+
