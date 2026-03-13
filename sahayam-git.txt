@@ -781,4 +781,252 @@ commit-id
 Example: git cherry-pick a3b9c2d
 Purpose: Reference specific commit.
 
+`git squash` is used when you want to **combine multiple commits into one single commit**.
+This is usually done to **clean up commit history** before merging a branch.
+
+There are **two common ways squash is used**:
+
+1️⃣ **Interactive rebase squash** (most common)
+2️⃣ **Merge squash**
+
+I'll explain both clearly.
+
+---
+
+# 1️⃣ Squash Using Interactive Rebase (Most Common)
+
+## Situation
+
+Suppose your branch has messy commits:
+
+```
+A --- B --- C --- D --- E
+```
+
+Commit messages:
+
+```
+B - Add login page
+C - Fix login bug
+D - Fix typo
+E - Adjust CSS
+```
+
+But logically all of them belong to **one feature**.
+
+So you squash them into **one commit**.
+
+---
+
+## Step 1: Start Interactive Rebase
+
+```bash
+git rebase -i HEAD~4
+```
+
+Meaning:
+
+> Edit the **last 4 commits**.
+
+---
+
+## Step 2: Git Opens Editor
+
+You will see:
+
+```
+pick B Add login page
+pick C Fix login bug
+pick D Fix typo
+pick E Adjust CSS
+```
+
+---
+
+## Step 3: Change `pick` to `squash`
+
+```
+pick B Add login page
+squash C Fix login bug
+squash D Fix typo
+squash E Adjust CSS
+```
+
+Meaning:
+
+```
+Keep B
+Merge C, D, E into B
+```
+
+---
+
+## Step 4: Save and Exit
+
+Git then asks for the **final commit message**.
+
+Example:
+
+```
+Add login feature with bug fixes and styling
+```
+
+---
+
+## Result
+
+Before:
+
+```
+A --- B --- C --- D --- E
+```
+
+After squash:
+
+```
+A --- F
+```
+
+Where:
+
+```
+F = combined commit
+```
+
+---
+
+# 2️⃣ Squash Using Merge
+
+Sometimes you want to merge a branch but **not keep all its commits**.
+
+Example:
+
+```
+main
+A --- B
+
+feature
+     \
+      C --- D --- E
+```
+
+You want to merge feature but keep **one commit only**.
+
+---
+
+## Command
+
+```bash
+git merge --squash feature
+```
+
+This does:
+
+```
+Combine all feature commits
+Apply them as one change
+```
+
+But **does not create commit automatically**.
+
+---
+
+## After squash merge
+
+You must commit manually:
+
+```bash
+git commit -m "Add login feature"
+```
+
+---
+
+## Result
+
+```
+A --- B --- F
+```
+
+Where:
+
+```
+F = all changes from C, D, E combined
+```
+
+---
+
+# 3️⃣ Why Squash is Used
+
+Developers often make many small commits during development:
+
+```
+fix bug
+fix bug again
+fix typo
+test commit
+```
+
+Before merging to `main`, they squash them into:
+
+```
+Add login feature
+```
+
+This keeps **Git history clean**.
+
+---
+
+# 4️⃣ Important Difference
+
+| Method                    | Purpose                    |
+| ------------------------- | -------------------------- |
+| interactive rebase squash | clean commit history       |
+| merge squash              | merge branch as one commit |
+
+---
+
+# 5️⃣ Simple Example
+
+Before squash:
+
+```
+Add feature
+Fix bug
+Fix typo
+Update UI
+```
+
+After squash:
+
+```
+Add feature with fixes
+```
+
+---
+
+# 6️⃣ Quick Commands
+
+Interactive squash:
+
+```bash
+git rebase -i HEAD~N
+```
+
+Merge squash:
+
+```bash
+git merge --squash branch-name
+```
+
+---
+
+✅ **Simple idea**
+
+```
+Squash = combine multiple commits into one commit
+```
+
+---
+
+If you want, I can also show **how developers normally squash commits before pushing to GitHub (clean pull request workflow)**, which is the **most practical real-world use of squash.**
 
